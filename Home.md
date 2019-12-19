@@ -2,15 +2,15 @@
 
 The `lusidtools` package is a set of utilities and reference implementation to upload and retrieve data into LUSID.
 
-If you haven’t already done so, you can learn more about LUSID and its benefits by visiting [www.lusid.com](www.lusid.com). Go to the [Sign-up page](https://www.lusid.com/app/resources/tutorials/getting-started/create-account/create-domain) to create your own free trial LUSID domain in order to interact with LUSID. 
+If you haven’t already done so, you can learn more about LUSID and its benefits by visiting [www.lusid.com](www.lusid.com). Go to the [Sign-up page](https://www.lusid.com/app/resources/tutorials/getting-started/create-account/create-domain) to create your own free trial LUSID domain in order to interact with LUSID.
 
-The [API Documentation]() and [OpenAPI specification]() are two useful resources that provide documentation and allow authorised clients to query and update their data directly. 
+The [API Documentation]() and [OpenAPI specification]() are two useful resources that provide documentation and allow authorised clients to query and update their data directly.
 
 # Summary
 
 ## Importing LUSID into LUSID
 
-Calls to LUSID are made using the `load_from_data_frame()` function call which takes a set of mappings from source data to the corresponding LUSID fields, and can be configured per LUSID entity type (e.g. Instrument, Transaction etc.) 
+Calls to LUSID are made using the `load_from_data_frame()` function call which takes a set of mappings from source data to the corresponding LUSID fields, and can be configured per LUSID entity type (e.g. Instrument, Transaction etc.)
 
 # Tutorials
 
@@ -25,21 +25,21 @@ Example implementations can be found in `lusid-python-tools/tutorials/` for load
 
 # lusidtools.cocoon.load_from_data_frame()
 
-All data uploads are handled by this function call which is configured using a mapping structure. An example of this mapping structure can be found in the tutorials/ folder. 
+All data uploads are handled by this function call which is configured using a mapping structure. An example of this mapping structure can be found in the tutorials/ folder.
 
 ```python
 lusidtools.load_from_data_frame(
-    api_factory: lusid.utilities.ApiClientFactory, 
-    scope: str, 
-    data_frame: pd.DataFrame, 
-    mapping_required: dict, 
-    mapping_optional: dict, 
-    file_type: str, 
-    identifier_mapping: dict = None, 
-    property_columns: list = None, 
-    properties_scope: str = None, 
+    api_factory: lusid.utilities.ApiClientFactory,
+    scope: str,
+    data_frame: pd.DataFrame,
+    mapping_required: dict,
+    mapping_optional: dict,
+    file_type: str,
+    identifier_mapping: dict = None,
+    property_columns: list = None,
+    properties_scope: str = None,
     batch_size: int = None,
-    remove_white_space: bool = True, 
+    remove_white_space: bool = True,
     instrument_name_enrichment: bool = False
 ):
 ```
@@ -56,7 +56,7 @@ The `api_factory` is provides implementations of the LUSID APIs from the [LUSID 
 * Environment Variables
 * bearer token used to initialise API
 
-See LUSID's support article on [Getting started with the LUSID API and SDKs](https://support.lusid.com/getting-started-with-apis-sdks) to create a secrets JSON file or set your machine's environment variables. 
+See LUSID's support article on [Getting started with the LUSID API and SDKs](https://support.lusid.com/getting-started-with-apis-sdks) to create a secrets JSON file or set your machine's environment variables.
 
 ##### Using local secrets JSON (Recommended for running `lusidtools` locally)
 
@@ -64,7 +64,7 @@ See LUSID's support article on [Getting started with the LUSID API and SDKs](htt
 api_factory =  ApiClientFactory(api_secrets_filename="c:full/path/to/secrets.json")
 ```
 
-##### Using credentials set as environment variables 
+##### Using credentials set as environment variables
 
 ```python
 api_factory =  ApiClientFactory()
@@ -109,7 +109,7 @@ Corresponding mapping:
 
 The dictionary mapping the DataFrame columns to the LUSID required attributes
 
-The required mapping provides the mapping for the parameters marked as **required** for the LUSID API endpoints. The required fields for each API call can be found in the LUSID [documentation](https://www.lusid.com/docs/api/). 
+The required mapping provides the mapping for the parameters marked as **required** for the LUSID API endpoints. The required fields for each API call can be found in the LUSID [documentation](https://www.lusid.com/docs/api/).
 
 ### `mapping_optional`
 
@@ -134,10 +134,10 @@ Corresponding mapping:
 
 ```json
 [
-    Country of Taxation,
-    Country of Risk,
-    Security Category, 
-    Security Category Industry
+  "Country of Taxation",
+  "Country of Risk",
+  "Security Category",
+  "Security Category Industry"
 ]
 ```
 
@@ -167,7 +167,7 @@ The cash items in this extract can be found by inspecting the values contained w
 The example below shows how `identify_cash_items()` uses the cash_flag mapping to perform its two functions:
 
 - removing cash from a dataframe
-- Labelling items in a dataframe as Currencies 
+- Labelling items in a dataframe as Currencies
 
 | inst_name      | FIGI_id      | Ticker  | Market Sector | Currency | Security type |
 | -------------- | ------------ | ------- | ------------- | -------- | ------------- |
@@ -202,9 +202,9 @@ Setting `remove_cash_items` to `True` removes any cash from the DataFrame. The m
 
 ```python
 dataframe_cash_removed, mapping = identify_cash_items(
-    dataframe = dataframe.copy(), 
-    mappings = mapping, 
-    file_type = "instruments", 
+    dataframe = dataframe.copy(),
+    mappings = mapping,
+    file_type = "instruments",
     remove_cash_items = True
 )
 ```
@@ -215,15 +215,15 @@ dataframe_cash_removed, mapping = identify_cash_items(
 | MICROSOFT CORP | BBG007F5XJZ0 | MSFTCHF | Corp          | USD      | Common Stock  |
 | UBER Tech      | BBG00NW4HSM1 | UBER    | Equity        | USD      | Common Stock  |
 
-### Labelling cash in a DataFrame 
+### Labelling cash in a DataFrame
 
-Setting `remove_cash_items` to False labels creates a new column `__currency_identifier_for_LUSID` which is assigned a Currency identifier for any cash items. The mapping for this new field is then appended to the identifier mapping. 
+Setting `remove_cash_items` to False labels creates a new column `__currency_identifier_for_LUSID` which is assigned a Currency identifier for any cash items. The mapping for this new field is then appended to the identifier mapping.
 
 ```python
 dataframe_cash_labled, mapping_labled = identify_cash_items(
-    dataframe = dataframe.copy(), 
-    mappings = mapping, 
-    file_type = "instruments", 
+    dataframe = dataframe.copy(),
+    mappings = mapping,
+    file_type = "instruments",
     remove_cash_items = False
 )
 
