@@ -38,8 +38,8 @@ This set of quotes includes bonds, who's prices are quoted as value of a bond, i
 # Load data
 df_quotes = pd.read_excel("data/initial-data-load/Fund Accounting Detailed Positions Report with SEG1.xlsx")
 
-# Scale prices for Bonds using lusittools utility function
-df_adjusted_quotes = lpt.cocoon.cocoon.scale_quote_of_type(copy.deepcopy(df_quotes), mapping)
+# Add "__adjusted_quotes" column to dataframe containing updated prices, and update the required fields in mapping
+df_adjusted_quotes, mapping = lpt.cocoon.cocoon.scale_quote_of_type(copy.deepcopy(df_quotes), mapping)
 
 result = lpt.load_from_data_frame(
     api_factory=api_factory,
