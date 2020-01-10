@@ -1,6 +1,6 @@
 # `lusidtools`
 
-The `lusidtools` package is a set of utilities and reference implementation to upload and retrieve data into LUSID.
+The `lusidtools` package is a set of utilities and reference implementations to upload to and retrieve data from LUSID. Please be aware this package is still in development.
 
 If you haven’t already done so, you can learn more about LUSID and its benefits by visiting [www.lusid.com](www.lusid.com). Go to the [Sign-up page](https://www.lusid.com/app/resources/tutorials/getting-started/create-account/create-domain) to create your own free trial LUSID domain in order to interact with LUSID.
 
@@ -8,13 +8,13 @@ The [API Documentation]() and [OpenAPI specification]() are two useful resources
 
 # Summary
 
-## Importing LUSID into LUSID
+## Importing LUSID
 
 Calls to LUSID are made using the `load_from_data_frame()` function call which takes a set of mappings from source data to the corresponding LUSID fields, and can be configured per LUSID entity type (e.g. Instrument, Transaction etc.)
 
 # Tutorials
 
-Example implementations can be found in `lusid-python-tools/tutorials/` for loading the following file types into LUSID:
+Example implementations have been provided for loading the following file types into LUSID:
 
 - Instrument Master
 - Instrument Properties
@@ -40,7 +40,9 @@ lusidtools.load_from_data_frame(
     properties_scope: str = None,
     batch_size: int = None,
     remove_white_space: bool = True,
-    instrument_name_enrichment: bool = False
+    instrument_name_enrichment: bool = False,
+    sub_holding_keys: list,
+    holdings_adjustment_only: bool
 ):
 ```
 
@@ -155,6 +157,10 @@ This will remove whitespace in the dataframe, default is `True`.
 ### `instrument_name_enrichment`
 
 This will request additional information from OpenFigi to be added when upserting instruments, default is `False`.
+
+### `sub_holding_keys`
+
+A list of sub-holding keys to use for this request. Can be a list of property keys or a list of     columns in the dataframe to use to create sub holdings. See our [support page](https://support.finbourne.com/what-are-subholding-keys) for more details.
 
 # Utility Functions
 
