@@ -1,12 +1,12 @@
-# Transaction Portfolios
+# Portfolios
 
 portfolios can be created from a transactions file using the portfolio codes and descriptions. The required fields can be found in the documentation for [Transaction portfolios](https://www.lusid.com/docs/api/operation/UpsertInstruments#operation/CreatePortfolio). 
 
 | inst_name      | portfolio | description | FIGI         | Ticker  | Market Sector | Currency | Security type | Strategy |
 | -------------- | --------- | ----------- | ------------ | ------- | ------------- | -------- | ------------- | -------- |
-| Apple          | tech_001  | Big Corps   | BBG0013T5HY0 | APPLE   | M-Mkt         | USD      | Common Stock  | Evil     |
-| MICROSOFT CORP | tech_001  | Big Corps   | BBG007F5XJZ0 | MSFTCHF | Corp          | USD      | Common Stock  | Good     |
-| UBER Tech      | tech_002  | Disruptors  | BBG00NW4HSM1 | UBER    | Equity        | USD      | Common Stock  | Evil     |
+| Apple          | tech_001  | Big Corps   | BBG0013T5HY0 | APPLE   | M-Mkt         | USD      | Common Stock  | A        |
+| MICROSOFT CORP | tech_001  | Big Corps   | BBG007F5XJZ0 | MSFTCHF | Corp          | USD      | Common Stock  | B        |
+| UBER Tech      | tech_002  | Disruptors  | BBG00NW4HSM1 | UBER    | Equity        | USD      | Common Stock  | A        |
 
 ```python
 mapping["portfolio_mapping"] = {
@@ -17,7 +17,9 @@ mapping["portfolio_mapping"] = {
           "default": "USD",
           "column": "Account Base Currency"
       },
+  "optional": {
       "created": "$2018-01-01T00:00:00+00:00"
+  	}
   },
 ```
 
@@ -30,7 +32,7 @@ result = lpt.cocoon.load_from_data_frame(
     scope=scope,
     data_frame=portfolios,
     mapping_required=mapping["portfolios"]["required"],
-    mapping_optional={},
+    mapping_optional=mapping["portfolios"]["optional"],
     file_type="portfolios"
 )
 ```

@@ -4,9 +4,9 @@ Additional instrument properties can be applied to the instruments. An example o
 
 | inst_name      | FIGI         | Ticker  | Market Sector | Currency | Security type | Strategy |
 | -------------- | ------------ | ------- | ------------- | -------- | ------------- | -------- |
-| Apple          | BBG0013T5HY0 | APPLE   | M-Mkt         | USD      | Common Stock  | Evil     |
-| MICROSOFT CORP | BBG007F5XJZ0 | MSFTCHF | Corp          | USD      | Common Stock  | Good     |
-| UBER Tech      | BBG00NW4HSM1 | UBER    | Equity        | USD      | Common Stock  | Evil     |
+| Apple          | BBG0013T5HY0 | APPLE   | M-Mkt         | USD      | Common Stock  | A        |
+| MICROSOFT CORP | BBG007F5XJZ0 | MSFTCHF | Corp          | USD      | Common Stock  | B        |
+| UBER Tech      | BBG00NW4HSM1 | UBER    | Equity        | USD      | Common Stock  | A        |
 
 	The required mapping for upserting instrument properties can be found in the online API documentation [Upsert Instrument Properties](https://www.lusid.com/docs/api/operation/UpsertInstruments#operation/UpsertInstrumentsProperties) 
 
