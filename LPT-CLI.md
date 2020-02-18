@@ -28,7 +28,7 @@ for more details on how to create a secrets.json file, setting environment varia
 
 ### Authentication using a secrets file
 
-Firstly, LPT will look for a secrets.json file containing credentials in the current folder from which the LPT call was made. Alternatively the path to a secrets.json file can be explicitly stated using the `--secrets-file` argument on any LPT call.
+Firstly, LPT will look for a [secrets.json]((https://support.finbourne.com/getting-started-with-apis-sdks)) file containing credentials in the current folder from which the LPT call was made. Alternatively the path to a secrets.json file can be explicitly stated using the `--secrets-file` argument on any LPT call.
 
 ### Credentials set as environment variables
 
