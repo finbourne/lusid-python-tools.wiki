@@ -1,4 +1,4 @@
-# LPT command line toolbox
+# LPT Command Line Interface
 
 LPT (lusid-python-tools) is a toolbox of basic commands for interacting with LUSID. 
 
