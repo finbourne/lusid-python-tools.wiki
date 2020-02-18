@@ -1,10 +1,13 @@
 # `lusidtools`
 
-The `lusidtools` package is a set of utilities and reference implementations to upload to and retrieve data from LUSID. Please be aware this package is still in development.
+The `lusidtools` package contains a set of utility functions and installs a Command Line Interface for interacting with LUSID. Please be aware this package is still in development.
+
 
 If you haven’t already done so, you can learn more about LUSID and its benefits by visiting [www.lusid.com](www.lusid.com). Go to the [Sign-up page](https://www.lusid.com/app/resources/tutorials/getting-started/create-account/create-domain) to create your own free trial LUSID domain in order to interact with LUSID.
 
 The [API Documentation]() and [OpenAPI specification]() are two useful resources that provide documentation and allow authorised clients to query and update their data directly.
+
+To get started either go to the documentation on using the [LPT CLI](https://github.com/finbourne/lusid-python-tools/wiki/LPT-CLI) or see the examples on using lusidtools in python.
 
 # Summary
 
