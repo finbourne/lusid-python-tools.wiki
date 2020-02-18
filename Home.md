@@ -1,6 +1,6 @@
 # `lusidtools`
 
-The `lusidtools` package contains a set of utility functions and installs a Command Line Interface for interacting with LUSID. Please be aware this package is still in development.
+The `lusidtools` package contains a set of utility functions and installs a Command Line Interface (CLI) for interacting with LUSID. Please be aware this package is still in development.
 
 
 If you haven’t already done so, you can learn more about LUSID and its benefits by visiting [www.lusid.com](www.lusid.com). Go to the [Sign-up page](https://www.lusid.com/app/resources/tutorials/getting-started/create-account/create-domain) to create your own free trial LUSID domain in order to interact with LUSID.
