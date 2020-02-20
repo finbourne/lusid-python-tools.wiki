@@ -28,7 +28,7 @@ Example implementations have been provided for loading the following file types 
 
 # lusidtools.cocoon.load_from_data_frame()
 
-All data uploads are handled by this function call which is configured using a mapping structure. An example of this mapping structure can be found in th``.
+All data uploads are handled by this function call which is configured using a mapping structure. An example of this mapping structure can be found [here](https://github.com/finbourne/lusid-python-tools/wiki/Example-mapping-structure).
 
 ```python
 lusidtools.load_from_data_frame(
