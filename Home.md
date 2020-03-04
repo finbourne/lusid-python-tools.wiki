@@ -7,7 +7,7 @@ If you haven’t already done so, you can learn more about LUSID and its benefit
 
 The [API Documentation]() and [OpenAPI specification]() are two useful resources that provide documentation and allow authorised clients to query and update their data directly.
 
-To get started either go to the documentation on using the [LPT CLI](https://github.com/finbourne/lusid-python-tools/wiki/LPT-CLI) or see the examples on using lusidtools in python.
+To get started either go to the documentation on using the [lusidtools CLI](https://github.com/finbourne/lusid-python-tools/wiki/lusidtools-CLI) or see the examples on using lusidtools in python.
 
 # Summary
 
