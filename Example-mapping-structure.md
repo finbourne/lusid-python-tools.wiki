@@ -49,7 +49,7 @@ mapping = {
             "transaction_id": "trans_id",
             "type": "Transaction Type",
             "transaction_price.price": "Price",
-            "transaction_price.type": "$Price",
+            "transaction_price.type": "$Price",                   # example of literal values using the constant prefix $
             "total_consideration.amount": "Amount",
             "units": "Shares/Par",
             "transaction_date": "Effective Date",
@@ -58,7 +58,7 @@ mapping = {
             "settlement_date": "Settlement Date"
         },
         "optional": {
-            "source": "$NT-InvestOne"
+            "source": "$NT-InvestOne"                             # example of literal values using the constant prefix $
         },
         "properties": [
             "Transaction Description",
@@ -88,9 +88,9 @@ mapping = {
         "required": {
             "code": "Portfolio",
             "display_name":  "Account Name",
-            "base_currency": {
-                    "default": "GBP",
-                    "column": "Account Base Currency"
+            "base_currency": {                              # Example implementation of the default/column syntax
+                    "default": "GBP",                       # Default value to take if no data exists for an item
+                    "column": "Account Base Currency"       # The column to attempt to take data from
             },
             "created": "$2018-01-01T00:00:00+00:00"
         }
