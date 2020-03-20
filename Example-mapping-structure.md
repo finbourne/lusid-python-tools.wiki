@@ -88,9 +88,9 @@ mapping = {
         "required": {
             "code": "Portfolio",
             "display_name":  "Account Name",
-            "base_currency": {                              # Example of default/column syntax
-                    "default": "GBP",                       # Default value to take
-                    "column": "Account Base Currency"       # Column to attempt to take data from
+            "base_currency": {                            # Example of default/column syntax
+                    "default": "GBP",                     # Default value to take
+                    "column": "Account Base Currency"     # Column to attempt to take data from
             },
             "created": "$2018-01-01T00:00:00+00:00"
         }
