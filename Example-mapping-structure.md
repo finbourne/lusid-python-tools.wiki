@@ -1,4 +1,3 @@
-# Example mapping structure
 
 lusidtools is configured using data from the fields that are specified in the mapping. 
 
