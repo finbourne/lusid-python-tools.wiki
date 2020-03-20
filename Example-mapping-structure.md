@@ -1,5 +1,5 @@
 
-lusidtools is configured using data from the fields that are specified in the mapping. 
+lusidtools is configured using data from the fields that are specified in the mapping. Default behaviour is to look in the column specified, however literal values can be specified to overwrite by using a constant prefix `$`. Alternatively, the default/column syntax can be used to attempt to get a value from a specified column, then to call back on a default value if no value exists for a row.
 
 #### constant prefix
 The constant prefix `$` indices that the following string should be taken as a constant value, and to ignore any values provided in the data.
