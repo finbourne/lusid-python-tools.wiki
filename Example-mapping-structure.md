@@ -13,7 +13,7 @@ Default values can be specified by using a dictionary containing `"column"` and 
     "default": "Name_not_found
     "
 }
-
+``` 
 Below is an example of what a fully populates mapping structure could look like: 
 
 ```json
