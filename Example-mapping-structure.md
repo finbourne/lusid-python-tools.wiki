@@ -1,5 +1,20 @@
 # Example mapping structure
 
+lusidtools is configured using data from the fields that are specified in the mapping. 
+
+#### constant prefix
+The constant prefix `$` indices that the following string should be taken as a constant value, and to ignore any values provided in the data.
+
+
+#### Default/Column syntax
+Default values can be specified by using a dictionary containing `"column"` and `"default"` keys:
+```python
+{
+    "column" : "column_name",
+    "default": "Name_not_found
+    "
+}
+
 Below is an example of what a fully populates mapping structure could look like: 
 
 ```json
