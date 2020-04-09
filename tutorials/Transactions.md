@@ -42,7 +42,7 @@ mapping["transactions"] = {
 # Load data
 txn_df = pd.read_csv("path/to/data/with/transactions.csv")
 
-# Identify cash items and label as currency
+# If the data contains a combination of Cash and securities, identify cash items and label as currency
 txn_df, mapping = lpt.identify_cash_items(dataframe=txn_df.copy(), file_type="transactions", mappings=mapping)
 
 # 
