@@ -13,6 +13,16 @@ Default values can be specified by using a dictionary containing `"column"` and 
     "default": "Name_not_found
     "
 }
+
+### File_type
+`file_type` in lusidtools refers to the type of file being upserted. It can take any of the following values:
+- instruments
+- portfolios
+- holdings
+- transactions
+- quotes
+- portfolio_group
+
 ``` 
 Below is an example of what a fully populates mapping structure could look like: 
 
