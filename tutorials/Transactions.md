@@ -37,7 +37,6 @@ mapping["transactions"] = {
     }
 ```
 
-TODO: comment on cash items on transactions. Why do we need to Identify cash items
 
 ```python
 # Load data
