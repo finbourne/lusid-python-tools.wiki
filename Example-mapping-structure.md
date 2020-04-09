@@ -25,7 +25,7 @@ Default values can be specified by using a dictionary containing `"column"` and 
 - portfolio_group
 
 
-Below is an example of what a fully populates mapping structure could look like: 
+Below is an example of what a fully populated mapping structure could look like: 
 
 ```json
 mapping = {
