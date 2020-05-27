@@ -31,13 +31,6 @@ mapping["holdings"]:{
 ```
 
 ```python
-seg_df, holdings_mapping = lpt.identify_cash_items(
-    dataframe=seg_fund.copy(), 
-    mappings=holdings_mappings, 
-    file_type="holdings", 
-    remove_cash_items=True
-)
-
 result = lpt.load_from_data_frame(
     api_factory=api_factory,
     scope=holdings_scope,
