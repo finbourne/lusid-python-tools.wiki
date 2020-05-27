@@ -1,4 +1,4 @@
-# `lusidtools`
+# `	lusidtools`
 
 The `lusidtools` package contains a set of utility functions and installs a Command Line Interface (CLI) for interacting with LUSID. Please be aware this package is still in development.
 
@@ -169,14 +169,14 @@ A list of sub-holding keys to use for this request. Can be a list of property ke
 
 ## `identify_cash_items()`
 
-The `cash_flag` mapping field is used by `identify_cash_items()` to identify cash items and either remove them (when loading instruments from data in a transactions file), or mark them as currencies (for loading cash transactions to a portfolio).
+The utility function`identify_cash_items()` uses the predicates taken from the `cash_flag` mapping to identify cash items and either [remove](https://github.com/finbourne/lusid-python-tools/wiki#removing-cash-from-a-dataframe) them (for instance when loading instruments from a file containing securities and currencies), or [mark them as currencies](https://github.com/finbourne/lusid-python-tools/wiki#labelling-cash-in-a-dataframe) (for loading cash transactions to a portfolio).
 
 The cash items in this extract can be found by inspecting the values contained within 3 columns: inst_name, FIGI_id and Security type. If any of these values match the values specified in the cash_flag config, then that item can be identified as cash.
 
 The example below shows how `identify_cash_items()` uses the cash_flag mapping to perform its two functions:
 
 - removing cash from a dataframe
-- Labelling items in a dataframe as Currencies
+- labelling items in a dataframe as currencies
 
 | inst_name      | FIGI_id      | Ticker  | Market Sector | Currency | Security type |
 | -------------- | ------------ | ------- | ------------- | -------- | ------------- |
@@ -207,11 +207,11 @@ mapping = {
 
 ### Removing cash from a DataFrame
 
-Setting `remove_cash_items` to `True` removes any cash from the DataFrame. The mapping returned remains unchanged.
+Setting `remove_cash_items` to `True` removes any cash from the DataFrame. The mapping and original dataframe remain unchanged.
 
 ```python
 dataframe_cash_removed, mapping = identify_cash_items(
-    dataframe = dataframe.copy(),
+    dataframe = original_instruments_dataframe.copy(),
     mappings = mapping,
     file_type = "instruments",
     remove_cash_items = True
@@ -238,7 +238,7 @@ dataframe_cash_labled, mapping_labled = identify_cash_items(
 
 # print mapping_labled to show the new identifier_mapping
 print(mapping_labled)
->>>{
+{
     "instruments": {
         "required": {"name": "inst_name"},
         "identifier_mapping": {

@@ -1,19 +1,21 @@
 # Transactions
 
-The next stage is to populate the portfolio by including all transactions from inception to date. 
+Transactions are set in lusidtools using [upsertTransactions](https://www.lusid.com/docs/api/#operation/UpsertTransactions). 
 
-TODO: transaction type configuration
-
-| inst_name      | portfolio | FIGI         | Tx_id   | Price | Currency | amount | units | effective_date | settle_date | Broker Name |
-| -------------- | --------- | ------------ | ------- | ----- | -------- | ------ | ----- | -------------- | ----------- | ----------- |
-| Apple          | tech_001  | BBG0013T5HY0 | f2g1f45 | 51    | USD      | 255    | 500   | 18/11/2019     | 20/11/2019  | B1          |
-| MICROSOFT CORP | tech_001  | BBG007F5XJZ0 | d55sdf5 | 65    | USD      | 245    | 250   | 18/11/2019     | 18/11/2019  | B2          |
-| UBER Tech      | tech_002  | BBG00NW4HSM1 | o5g18fw | 49    | USD      | 448    | 700   | 18/11/2019     | 24/11/2019  | B1          |
+| inst_name      | portfolio |currency_code| FIGI         | Tx_id   | Price | Currency | amount | units | effective_date | settle_date | Broker Name |
+| -------------- | --------- | ------------ | ------- | ----- | -------- | ------ | ----- | -------------- | ----------- | ----------- | ----------- |
+| Apple          | tech_001  | None | BBG0013T5HY0 | f2g1f45 | 51    | USD      | 255    | 500   | 18/11/2019     | 20/11/2019  | B1          |
+| MICROSOFT CORP | tech_001  | None | BBG007F5XJZ0 | d55sdf5 | 65    | USD      | 245    | 250   | 18/11/2019     | 18/11/2019  | B2          |
+| UBER Tech      | tech_002  | None | BBG00NW4HSM1 | o5g18fw | 49    | USD      | 448    | 700   | 18/11/2019     | 24/11/2019  | B1          |
+| USD | tech_002 | USD | | yh3527y | 1   | USD      | 500 | 500 | 18/11/2019     | 24/11/2019  | B1          |
 
 ```python
+mapping = {}
+
 mapping["transactions"] = {
         "identifier_mapping": {
             "Figi": "FIGI",
+            "Currency": "currency_code"
         },
         "required": {
             "code": "portfolio",
@@ -42,10 +44,7 @@ mapping["transactions"] = {
 # Load data
 txn_df = pd.read_csv("path/to/data/with/transactions.csv")
 
-# If the data contains a combination of Cash and securities, identify cash items and label as currency
-txn_df, mapping = lpt.identify_cash_items(dataframe=txn_df.copy(), file_type="transactions", mappings=mapping)
-
-# 
+# Load Transactions 
 result = lpt.cocoon.load_from_data_frame(
     api_factory=api_factory,
     scope=scope,
