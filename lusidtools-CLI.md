@@ -42,7 +42,18 @@ If no credentials are found either in a secrets.json or set as environment varia
 
 The lusidtools CLI has a `txn_cfg` feature which you can use view and edit transaction type configurations. 
 
+In the example below we set and get from a YAML file.
 
- <span style="color:blue">some *blue* text</span>
+**Get a file of current configuration**
 
+```
+lusidtools txn_cfg get --secrets-file C:\dev\test\test-secrets.json --filename test-config.yml
+```
 
+**Set a file of new configuration from a path**
+
+```
+lusidtools txn_cfg set --secrets-file C:\dev\test\test-secrets.json --filename test-config.yml
+```
+
+**WARNING** Please be careful with Transaction Type configuration. Changes to this configuration will have system wide impacts.
