@@ -37,3 +37,7 @@ If no secrets.json file can be found, then the lusditools CLI checks for credent
 ### Authenticated token
 
 If no credentials are found either in a secrets.json or set as environment variables, then the user will be prompted to provide the client name and an authenticated token. See the Authenticating & Generating an Access Token section of  [Getting started with the LUSID API and SDKs](https://support.finbourne.com/getting-started-with-apis-sdks) for details on how to get an Authenticated token. Note that these tokens are reset after a limited amount of time.
+
+## Managing transaction type configuration using lusidtools
+
+The lusidtools CLI has a `txn_cfg` feature which you can use view and edit transaction type configurations. 
