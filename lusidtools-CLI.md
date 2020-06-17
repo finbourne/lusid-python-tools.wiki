@@ -41,3 +41,8 @@ If no credentials are found either in a secrets.json or set as environment varia
 ## Managing transaction type configuration using lusidtools
 
 The lusidtools CLI has a `txn_cfg` feature which you can use view and edit transaction type configurations. 
+
+
+ <span style="color:blue">some *blue* text</span>
+
+
