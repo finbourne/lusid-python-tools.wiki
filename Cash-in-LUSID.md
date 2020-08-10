@@ -18,11 +18,9 @@ mapping["holdings"]:{
         "effective_at": "effective_date",
         "tax_lots.units": "units"
     },
-    "identifier_mapping": {
-        "identifier_mapping": {
-            "Figi": "FIGI",
-            "Currency": "Currency_code"
-        }
+    "identifier_mapping": {       
+        "Figi": "FIGI",
+        "Currency": "Currency_code"
     },
     "optional": {
         "tax_lots.cost.amount": "amount",
