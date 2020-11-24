@@ -122,17 +122,6 @@ mapping = {
             "ClientInternal": "Security Number"
         }
     },
-    "portfolios": {
-        "required": {
-            "code": "Portfolio",
-            "display_name":  "Account Name (Short)",
-            "base_currency": {
-                    "default": "GBP",
-                    "column": "Account Base Currency"
-            },
-            "created": "$2018-01-01T00:00:00+00:00"
-        }
-    },
     "cash_flag": {
         "cash_identifiers": {
             "FA Asset Group" : ["CC", "CU", "CA"]
