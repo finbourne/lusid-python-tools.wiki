@@ -24,7 +24,7 @@ mapping["holdings"]:{
     },
     "optional": {
         "tax_lots.cost.amount": "amount",
-        "tax_lot.cost.currency": "Currency",
+        "tax_lots.cost.currency": "Currency",
         "tax_lots.price": "Price"
     }
 }
