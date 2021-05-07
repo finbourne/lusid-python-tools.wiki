@@ -45,7 +45,8 @@ lusidtools.load_from_data_frame(
     remove_white_space: bool = True,
     instrument_name_enrichment: bool = False,
     sub_holding_keys: list,
-    holdings_adjustment_only: bool
+    holdings_adjustment_only: bool,
+    return_unmatched_identifiers: bool = False,
 ):
 ```
 
@@ -164,6 +165,42 @@ This will request additional information from OpenFigi to be added when upsertin
 ### `sub_holding_keys`
 
 A list of sub-holding keys to use for this request. Can be a list of property keys or a list of     columns in the dataframe to use to create sub holdings. See our [support page](https://support.finbourne.com/what-are-subholding-keys) for more details.
+
+### `holdings_adjustment_only`
+
+By default, loading holdings will use the `set_holdings` API call. Setting this parameter to `True` will result in the `adjust_holdings` API being used instead. See our [support page](https://support.lusid.com/knowledgebase/article/KA-01883/en-us) for more details about the difference between the two APIs.
+
+### `return_unmatched_identifiers`
+
+For transaction and holding uploads only, a `True` parameter will return a list of identifiers that were unmatched at the time of the upload (i.e. where instrument_uid is LUID_ZZZZZZZZ). The identifiers will be available within a new `unmatched_identifiers` field of the response from `load_from_data_frame()`.
+
+#### For transactions:
+A unique list of dictionaries with unresolved transaction ids and corresponding instrument identifiers will be returned:
+```
+unmatched_identifiers = [
+    {
+        "unresolved_tx01": {
+            "Instrument/default/Figi": "UnresolvedFigi1",
+            "Instrument/default/Isin": "UnresolvedIsin1",
+        }
+    },
+    {
+        "unresolved_tx02": {
+            "Instrument/default/Figi": "UnresolvedFigi2",
+            "Instrument/default/Isin": "UnresolvedIsin2",
+        }
+    },
+]
+```
+
+#### For holdings
+A unique list of instrument identifier holding dictionaries (i.e. all the identifiers from an unresolved row in the DataFrame) will be returned:
+```
+unmatched_identifiers = [
+    {"Instrument/default/Sedol": "UnmatchedSedol1", "Instrument/default/Isin": "UnmatchedIsin1"}, # One unresolved holding
+    {"Instrument/default/Sedol": "UnmatchedSedol2", "Instrument/default/Isin": "UnmatchedIsin2"}, # Another unresolved holding
+]
+```
 
 # Utility Functions
 
