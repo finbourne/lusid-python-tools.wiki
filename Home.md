@@ -172,35 +172,7 @@ By default, loading holdings will use the `set_holdings` API call. Setting this 
 
 ### `return_unmatched_identifiers`
 
-For transaction and holding uploads only, a `True` parameter will return a list of identifiers that were unmatched at the time of the upload (i.e. where instrument_uid is LUID_ZZZZZZZZ). The identifiers will be available within a new `unmatched_identifiers` field of the response from `load_from_data_frame()`.
-
-#### For transactions:
-A unique list of dictionaries with unresolved transaction ids and corresponding instrument identifiers will be returned:
-```
-unmatched_identifiers = [
-    {
-        "unresolved_tx01": {
-            "Instrument/default/Figi": "UnresolvedFigi1",
-            "Instrument/default/Isin": "UnresolvedIsin1",
-        }
-    },
-    {
-        "unresolved_tx02": {
-            "Instrument/default/Figi": "UnresolvedFigi2",
-            "Instrument/default/Isin": "UnresolvedIsin2",
-        }
-    },
-]
-```
-
-#### For holdings
-A unique list of instrument identifier holding dictionaries (i.e. all the identifiers from an unresolved row in the DataFrame) will be returned:
-```
-unmatched_identifiers = [
-    {"Instrument/default/Sedol": "UnmatchedSedol1", "Instrument/default/Isin": "UnmatchedIsin1"}, # One unresolved holding
-    {"Instrument/default/Sedol": "UnmatchedSedol2", "Instrument/default/Isin": "UnmatchedIsin2"}, # Another unresolved holding
-]
-```
+For transaction and holding uploads only, a `True` parameter will return a list of transactions or holdings that had unmatched instruments at the time of the upload (i.e. where instrument_uid is LUID_ZZZZZZZZ). The transaction or holding objects will be available within a new `unmatched_items` field of the response from `load_from_data_frame()`.
 
 # Utility Functions
 
