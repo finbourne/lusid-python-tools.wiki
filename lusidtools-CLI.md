@@ -16,7 +16,7 @@ After the installation is complete and one of the three authentication methods b
 lusidtools --help
 ```
 
-**If the command is not available, check the python installation folder has a Scripts path and inside it there is the lusidtools binary executable. If it isn't there for some reason, pip uninstall lusidtools and then reinstall. The Scripts folder needs to be added to the path environment variable**
+**If the command is not available, check that there is a lusidtools binary executable in the python installation's Scripts folder (Python_Path/Scripts). If it isn't there for some reason, pip uninstall lusidtools and then reinstall. The Scripts folder needs to be added to the path environment variable**
 
 ## lusidtools CLI Authentication
 
