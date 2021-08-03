@@ -8,7 +8,7 @@ Additional instrument properties can be applied to the instruments. An example o
 | MICROSOFT CORP | BBG007F5XJZ0 | MSFTCHF | Corp          | USD      | Common Stock  | B        |
 | UBER Tech      | BBG00NW4HSM1 | UBER    | Equity        | USD      | Common Stock  | A        |
 
-	The required mapping for upserting instrument properties can be found in the online API documentation [Upsert Instrument Properties](https://www.lusid.com/docs/api/operation/UpsertInstruments#operation/UpsertInstrumentsProperties) 
+The required mapping for upserting instrument properties can be found in the online API documentation [Upsert Instrument Properties](https://www.lusid.com/docs/api/operation/UpsertInstruments#operation/UpsertInstrumentsProperties) 
 
 ```python
 mapping["strat_mapping"] = {
