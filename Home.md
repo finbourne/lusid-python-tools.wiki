@@ -5,7 +5,7 @@ The `lusidtools` package contains a set of utility functions and installs a Comm
 
 If you haven’t already done so, you can learn more about LUSID and its benefits by visiting [www.lusid.com](https://www.lusid.com). To use it you'll need a LUSID account. [Sign up for free at lusid.com](https://www.lusid.com/app/signup)
 
-The [API Documentation]() and [OpenAPI specification]() are two useful resources that provide documentation and allow authorised clients to query and update their data directly.
+The [API Documentation](https://www.lusid.com/api/swagger/index.html) and [OpenAPI specification](https://www.lusid.com/docs/api) are two useful resources that provide documentation and allow authorised clients to query and update their data directly.
 
 To get started either go to the documentation on using the [lusidtools CLI](https://github.com/finbourne/lusid-python-tools/wiki/lusidtools-CLI) or see the examples on using lusidtools in python.
 
@@ -13,7 +13,7 @@ To get started either go to the documentation on using the [lusidtools CLI](http
 
 ## Importing LUSID
 
-Calls to LUSID are made using the `load_from_data_frame()` function call which takes a set of mappings from source data to the corresponding LUSID fields, and can be configured per LUSID entity type (e.g. Instrument, Transaction etc.)
+Calls to LUSID are made using the `load_from_data_frame()` function call, which takes a set of mappings from source data to the corresponding LUSID fields, and can be configured per LUSID entity type (e.g. Instrument, Transaction etc.)
 
 # Tutorials
 
