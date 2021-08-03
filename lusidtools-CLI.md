@@ -20,7 +20,7 @@ lusidtools --help
 
 ## lusidtools CLI Authentication
 
-Lusidtools commands can be authenticate using 3 methods:
+Lusidtools commands can be authenticated using 3 methods:
 
 1. a *secrets.json* file containing credentials
 2. Credentials set as environment variables
