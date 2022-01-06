@@ -59,6 +59,17 @@ If no value is passed in for the ending date, `-e`, there will be no upper bound
 
 This means that if no dates are given when calling the command, all transactions in the specified portfolio will be flushed.
 
+### If flushing an entire portfolio group:
+
+Adding the `--group` identifier will make the command handle portfolio groups.
+
+The command can be run in the following format:
+
+```
+flush_transactions [scope] [portfolio_group_code] -s YYYY-MM-DDT00:00:00.0000000+00:00 -e YYYY-MM-DDT23:59:59.0000000+00:00 --secrets path/to/secrets.json --group
+```
+where `[scope]` and `[portfolio_group_code]` are used to identify the portfolio group.
+
 ### Additional Notes:
 If a date supplied does not include a time, e.g. `YYYY-MM-DD` as opposed to `YYYY-MM-DDTHH:MM:SS.0000000+00:00`,
 this app will interpret this with the time as 00:00 (i.e. date goes to: `YYYY-MM-DDT00:00:00.0000000+00:00`)
