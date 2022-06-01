@@ -42,12 +42,12 @@ If no credentials are found either in a secrets.json or set as environment varia
 
 ## Flushing transactions with lusidtools
 
-The `flush_transactions` command in the lusidtools package can flush (cancel) all transactions in a portfolio. This can be over a defined time period or over the portfolio's entire lifetime.
+The `flush_transactions` command in the lusidtools package can flush (cancel) all transactions in a portfolio, a portfolio group or for all portfolios in a scope. This can be over a defined time period or over the portfolio's entire lifetime.
 
-This command can be run in the following format:
+### If flushing for a single portfolio:
 
 ```
-flush_transactions [scope] [portfolio_code] -s YYYY-MM-DDT00:00:00.0000000+00:00 -e YYYY-MM-DDT23:59:59.0000000+00:00 --secrets path/to/secrets.json
+flush_transactions [scope] - p [portfolio_code] -s YYYY-MM-DDT00:00:00.0000000+00:00 -e YYYY-MM-DDT23:59:59.0000000+00:00 --secrets path/to/secrets.json
 ```
 where `[scope]` and `[portfolio_code]` are used to identify the portfolio
 in question and `-s [date]` and `-e [date]` correspond to the starting and
@@ -61,14 +61,20 @@ This means that if no dates are given when calling the command, all transactions
 
 ### If flushing an entire portfolio group:
 
-Adding the `--group` identifier will make the command handle portfolio groups.
+Adding the `--group` flag will make the command handle portfolio groups.
 
 The command can be run in the following format:
 
 ```
-flush_transactions [scope] [portfolio_group_code] -s YYYY-MM-DDT00:00:00.0000000+00:00 -e YYYY-MM-DDT23:59:59.0000000+00:00 --secrets path/to/secrets.json --group
+flush_transactions [scope] -p [portfolio_group_code] -s YYYY-MM-DDT00:00:00.0000000+00:00 -e YYYY-MM-DDT23:59:59.0000000+00:00 --secrets path/to/secrets.json --group
 ```
 where `[scope]` and `[portfolio_group_code]` are used to identify the portfolio group.
+
+### If flushing an entire scope:
+You will need to remove the portfolio flag and add a flag to confirm that you want to flush the whole scope:
+```
+flush_transactions [scope] -s YYYY-MM-DDT00:00:00.0000000+00:00 -e YYYY-MM-DDT23:59:59.0000000+00:00 --secrets path/to/secrets.json --flush_scope
+```
 
 ### Additional Notes:
 If a date supplied does not include a time, e.g. `YYYY-MM-DD` as opposed to `YYYY-MM-DDTHH:MM:SS.0000000+00:00`,
