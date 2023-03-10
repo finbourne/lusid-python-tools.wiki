@@ -41,12 +41,14 @@ lusidtools.load_from_data_frame(
     identifier_mapping: dict = None,
     property_columns: list = None,
     properties_scope: str = None,
+    instrument_scope: str = None,
     batch_size: int = None,
     remove_white_space: bool = True,
     instrument_name_enrichment: bool = False,
     sub_holding_keys: list,
     holdings_adjustment_only: bool,
     return_unmatched_identifiers: bool = False,
+    transactions_commit_mode: Literal['Atomic'|'Partial']
 ):
 ```
 
@@ -124,7 +126,7 @@ The dictionary mapping the DataFrame columns to LUSID's optional attributes
 
 ### `file_type`
 
-The type of file e.g. transactions, instruments, holdings, quotes, portfolios
+The type of file e.g. transactions, transactions_with_commit_mode, instruments, holdings, quotes, portfolios
 
 ### `property_columns`
 
@@ -150,6 +152,9 @@ Corresponding mapping:
 ### `properties_scope`
 The name of the LUSID `scope` in which to upsert properties to.
 
+### `instrument_scope`
+The name of the LUSID `scope` in which to upsert instruments to.
+
 ### `batch_size`
 
 Batch size explicitly states the size of the batch to use when using upserting data e.g. upsert instruments, upsert quotes etc.
@@ -173,6 +178,10 @@ By default, loading holdings will use the `set_holdings` API call. Setting this 
 ### `return_unmatched_identifiers`
 
 For transaction and holding uploads only, a `True` parameter will return a list of transactions or holdings that had unmatched instruments at the time of the upload (i.e. where instrument_uid is LUID_ZZZZZZZZ). The transaction or holding objects will be available within a new `unmatched_items` field of the response from `load_from_data_frame()`.
+
+### `transactions_commit_mode`
+
+Specifies which mode of upserting transactions is used. If `Atomic` is selected, then the whole batch will fail when one transaction fails to upsert. While `Partial` will enable the rest of the batch to succeed, and document in the response that one (or more) transactions have failed.
 
 # Utility Functions
 
